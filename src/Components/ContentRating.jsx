@@ -8,6 +8,8 @@ class ContentRating extends Component {
     this.state = {
       likes: 0,
       dislikes: 0,
+      totalRatings: 0,
+
       handleLike:() => {
         this.setState((prevState) => ({
           likes: prevState.likes + 1
@@ -17,6 +19,12 @@ class ContentRating extends Component {
       handleDislike:() => {
         this.setState((prevState) => ({
           dislikes: prevState.dislikes + 1
+        }));
+      },
+
+      handleTotal:() => {
+        this.setState((prevState) => ({
+          totalRatings: prevState.likes + prevState.dislikes
         }));
       }
   }
@@ -29,16 +37,19 @@ class ContentRating extends Component {
         <p>
         Cute and funny cat.
         </p>
-        <div className='rating-buttons'>
 
-           <button className="like-button" onClick={this.state.handleLike}>
+        <div className='rating-buttons'>
+           <button className="like-button" onClick={() => { this.state.handleLike(); this.state.handleTotal(); }}>
             Like ({this.state.likes})
+
           </button>
-          <button className="dislike-button" onClick={this.state.handleDislike}>
+          <button className="dislike-button" onClick={() => { this.state.handleDislike(); this.state.handleTotal(); }}>
             Dislike ({this.state.dislikes})
         </button>
+        </div>
 
-
+        <div className='total-ratings'>
+          <p>Total Ratings: {this.state.totalRatings}</p>
         </div>
      </div>
     
